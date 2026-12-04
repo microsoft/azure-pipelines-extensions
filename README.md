@@ -21,6 +21,7 @@ In order to build and package extensions you will need to install some dependenc
 
 - `npm install` will install all the node modules required to run gulp to package, build etc.
 - `gulp build`  will copy each task to "_build" folder, and install it's dependencies locally (wrt to the task) and copies the common modules required to run the task.
+  - `gulp build` regenerates each task's `task.loc.json` and English `Strings/resources.resjson/en-US/resources.resjson` from `task.json`; review and check in those generated source changes. The PR validation pipeline fails if `npm ci` and `gulp build` leave uncommitted changes.
   - `gulp build` also runs `gulp tscBuildTasks` to execute task-specific TypeScript validation (`tsc -p`) for selected task folders.
   - The list of task folders included in this validation is configured in `externals.json` under `tsc-build-check`.
   - Run `gulp tscBuildTasks` directly if you want to validate only the task-specific TypeScript checks without running the full build.

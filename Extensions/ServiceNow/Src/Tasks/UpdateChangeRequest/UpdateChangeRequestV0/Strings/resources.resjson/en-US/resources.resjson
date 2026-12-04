@@ -1,0 +1,19 @@
+{
+  "loc.friendlyName": "Update ServiceNow Change Request",
+  "loc.helpMarkDown": "",
+  "loc.description": "Update ServiceNow change request",
+  "loc.instanceNameFormat": "Update ServiceNow Change Request",
+  "loc.group.displayName.advancedInputs": "Advanced",
+  "loc.input.label.ServiceNowConnection": "ServiceNow connection",
+  "loc.input.help.ServiceNowConnection": "Connection to the ServiceNow instance used for change management.",
+  "loc.input.label.ChangeRequestNumber": "Change Request Number",
+  "loc.input.help.ChangeRequestNumber": "Change request to update. Must be a valid change request number in ServiceNow.",
+  "loc.input.label.NewStatus": "Updated status of change request",
+  "loc.input.help.NewStatus": "Choose or type status (label or value) to set for the change request.",
+  "loc.input.label.CloseCode": "Close code",
+  "loc.input.help.CloseCode": "Choose or type close code (label or value) for the change request",
+  "loc.input.label.CloseNotes": "Close notes",
+  "loc.input.help.CloseNotes": "Notes to be added as closure information to the change request",
+  "loc.input.label.otherParameters": "Additional change request parameters",
+  "loc.input.help.otherParameters": "Additional change request properties to set. Specified as Key-value pairs in json format, name being the field name (not label) prefixed with 'u_' in ServiceNow and a valid value. Invalid properties are ignored."
+}

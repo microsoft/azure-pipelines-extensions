@@ -1,0 +1,175 @@
+{
+  "id": "50ACC50F-7D15-470B-83C1-578B3F3EEBA2",
+  "name": "IISWebAppDeploy",
+  "friendlyName": "ms-resource:loc.friendlyName",
+  "description": "ms-resource:loc.description",
+  "helpMarkDown": "ms-resource:loc.helpMarkDown",
+  "category": "Deploy",
+  "visibility": [
+    "Build",
+    "Release"
+  ],
+  "runsOn": [
+    "Agent"
+  ],
+  "author": "Microsoft Corporation",
+  "version": {
+    "Major": 1,
+    "Minor": 284,
+    "Patch": 13
+  },
+  "demands": [],
+  "releaseNotes": "ms-resource:loc.releaseNotes",
+  "minimumAgentVersion": "1.95.0",
+  "groups": [
+    {
+      "name": "deployment",
+      "displayName": "ms-resource:loc.group.displayName.deployment",
+      "isExpanded": true
+    },
+    {
+      "name": "msdeployadvanced",
+      "displayName": "ms-resource:loc.group.displayName.msdeployadvanced",
+      "isExpanded": false
+    },
+    {
+      "name": "advanced",
+      "displayName": "ms-resource:loc.group.displayName.advanced",
+      "isExpanded": false
+    }
+  ],
+  "inputs": [
+    {
+      "name": "machinesList",
+      "type": "multiLine",
+      "label": "ms-resource:loc.input.label.machinesList",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.machinesList"
+    },
+    {
+      "name": "AdminUserName",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.AdminUserName",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.AdminUserName"
+    },
+    {
+      "name": "AdminPassword",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.AdminPassword",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.AdminPassword"
+    },
+    {
+      "name": "WinRMProtocol",
+      "type": "radio",
+      "label": "ms-resource:loc.input.label.WinRMProtocol",
+      "required": true,
+      "defaultValue": "Https",
+      "options": {
+        "Http": "HTTP",
+        "Https": "HTTPS"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.WinRMProtocol"
+    },
+    {
+      "name": "TestCertificate",
+      "type": "boolean",
+      "label": "ms-resource:loc.input.label.TestCertificate",
+      "defaultValue": "true",
+      "visibleRule": "WinRMProtocol = Https",
+      "required": false,
+      "helpMarkDown": "ms-resource:loc.input.help.TestCertificate"
+    },
+    {
+      "name": "WebDeployPackage",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.WebDeployPackage",
+      "required": true,
+      "groupName": "deployment",
+      "defaultValue": "",
+      "helpMarkDown": "ms-resource:loc.input.help.WebDeployPackage"
+    },
+    {
+      "name": "WebDeployParamFile",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.WebDeployParamFile",
+      "required": false,
+      "groupName": "deployment",
+      "defaultValue": "",
+      "helpMarkDown": "ms-resource:loc.input.help.WebDeployParamFile"
+    },
+    {
+      "name": "OverRideParams",
+      "type": "multiLine",
+      "label": "ms-resource:loc.input.label.OverRideParams",
+      "required": false,
+      "groupName": "deployment",
+      "defaultValue": "",
+      "helpMarkDown": "ms-resource:loc.input.help.OverRideParams"
+    },
+    {
+      "name": "WebsiteName",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.WebsiteName",
+      "required": true,
+      "groupName": "deployment",
+      "defaultValue": "",
+      "helpMarkDown": "ms-resource:loc.input.help.WebsiteName"
+    },
+    {
+      "name": "RemoveAdditionalFiles",
+      "type": "boolean",
+      "label": "ms-resource:loc.input.label.RemoveAdditionalFiles",
+      "defaultValue": "false",
+      "required": false,
+      "groupName": "msdeployadvanced",
+      "helpMarkDown": "ms-resource:loc.input.help.RemoveAdditionalFiles"
+    },
+    {
+      "name": "ExcludeFilesFromAppData",
+      "type": "boolean",
+      "label": "ms-resource:loc.input.label.ExcludeFilesFromAppData",
+      "defaultValue": "false",
+      "required": false,
+      "groupName": "msdeployadvanced",
+      "helpMarkDown": "ms-resource:loc.input.help.ExcludeFilesFromAppData"
+    },
+    {
+      "name": "TakeAppOffline",
+      "type": "boolean",
+      "label": "ms-resource:loc.input.label.TakeAppOffline",
+      "defaultValue": "false",
+      "required": false,
+      "groupName": "msdeployadvanced",
+      "helpMarkDown": "ms-resource:loc.input.help.TakeAppOffline"
+    },
+    {
+      "name": "AdditionalArguments",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.AdditionalArguments",
+      "defaultValue": "",
+      "required": false,
+      "groupName": "msdeployadvanced",
+      "helpMarkDown": "ms-resource:loc.input.help.AdditionalArguments"
+    },
+    {
+      "name": "DeployInParallel",
+      "type": "boolean",
+      "label": "ms-resource:loc.input.label.DeployInParallel",
+      "defaultValue": "true",
+      "required": false,
+      "groupName": "advanced",
+      "helpMarkDown": "ms-resource:loc.input.help.DeployInParallel"
+    }
+  ],
+  "instanceNameFormat": "ms-resource:loc.instanceNameFormat",
+  "execution": {
+    "PowerShell3": {
+      "target": "Main.ps1"
+    }
+  }
+}

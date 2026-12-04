@@ -104,6 +104,16 @@ extends:
           displayName: 'gulp build'
           inputs:
             targets: build
+        # NpmAuthenticate writes credentials into the root .npmrc, so it is excluded and only file names are printed.
+        - pwsh: |
+            $changes = git status --porcelain --untracked-files=all -- . ':(exclude).npmrc'
+            if ($changes) {
+                $changes | ForEach-Object { Write-Host "##[error]$_" }
+                Write-Host "##vso[task.logissue type=error]Install or build changed source files. Run 'npm ci' and 'gulp build' locally, then commit the results (for example, regenerated task.loc.json and Strings files)."
+                exit 1
+            }
+            Write-Host 'No source changes after install and build.'
+          displayName: 'Verify no changes after install and build'
         # Single test step. The gulp `test` task itself decides which suites to run:
         # - runAllSuites=true                -> all suites
         # - PR build (Build.Reason=PullRequest + System.PullRequest.TargetBranch)

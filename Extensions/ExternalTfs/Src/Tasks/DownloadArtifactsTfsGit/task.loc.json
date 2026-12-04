@@ -1,0 +1,246 @@
+{
+  "id": "bf7b17db-eb58-4014-ab2b-e4bf9d3b28f1",
+  "name": "DownloadArtifactsTfsGit",
+  "friendlyName": "ms-resource:loc.friendlyName",
+  "description": "ms-resource:loc.description",
+  "author": "ms-vscs-rm",
+  "helpMarkDown": "ms-resource:loc.helpMarkDown",
+  "category": "Utility",
+  "visibility": [
+    "Build",
+    "Release"
+  ],
+  "demands": [],
+  "version": {
+    "Major": 16,
+    "Minor": 284,
+    "Patch": 13
+  },
+  "minimumAgentVersion": "2.206.1",
+  "instanceNameFormat": "ms-resource:loc.instanceNameFormat",
+  "inputs": [
+    {
+      "name": "connectionType",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.connectionType",
+      "defaultValue": "reposOrTfs",
+      "required": true,
+      "options": {
+        "reposOrTfs": "Azure Repos/Team Foundation Server",
+        "ado": "Azure DevOps (in preview)"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.connectionType"
+    },
+    {
+      "name": "connection",
+      "type": "connectedService:Externaltfs",
+      "label": "ms-resource:loc.input.label.connection",
+      "defaultValue": "",
+      "visibleRule": "connectionType = reposOrTfs",
+      "helpMarkDown": "ms-resource:loc.input.help.connection"
+    },
+    {
+      "name": "azureDevOpsServiceConnection",
+      "type": "connectedService:workloadidentityuser",
+      "label": "ms-resource:loc.input.label.azureDevOpsServiceConnection",
+      "defaultValue": "",
+      "visibleRule": "connectionType = ado",
+      "helpMarkDown": "ms-resource:loc.input.help.azureDevOpsServiceConnection"
+    },
+    {
+      "name": "project",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.project",
+      "defaultValue": "",
+      "required": true,
+      "visibleRule": "connectionType = reposOrTfs",
+      "properties": {
+        "EditableOptions": "True"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.project"
+    },
+    {
+      "name": "definition",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.definition",
+      "defaultValue": "",
+      "required": true,
+      "visibleRule": "connectionType = reposOrTfs",
+      "properties": {
+        "EditableOptions": "True"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.definition"
+    },
+    {
+      "name": "branch",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.branch",
+      "defaultValue": "",
+      "required": true,
+      "visibleRule": "connectionType = reposOrTfs",
+      "properties": {
+        "EditableOptions": "True"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.branch"
+    },
+    {
+      "name": "version",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.version",
+      "defaultValue": "",
+      "required": true,
+      "visibleRule": "connectionType = reposOrTfs",
+      "properties": {
+        "EditableOptions": "True"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.version"
+    },
+    {
+      "name": "projectAdo",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.projectAdo",
+      "defaultValue": "",
+      "required": true,
+      "visibleRule": "connectionType = ado",
+      "properties": {
+        "EditableOptions": "True"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.projectAdo"
+    },
+    {
+      "name": "definitionAdo",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.definitionAdo",
+      "defaultValue": "",
+      "required": true,
+      "visibleRule": "connectionType = ado",
+      "properties": {
+        "EditableOptions": "True"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.definitionAdo"
+    },
+    {
+      "name": "branchAdo",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.branchAdo",
+      "defaultValue": "",
+      "required": true,
+      "visibleRule": "connectionType = ado",
+      "properties": {
+        "EditableOptions": "True"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.branchAdo"
+    },
+    {
+      "name": "versionAdo",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.versionAdo",
+      "defaultValue": "",
+      "required": true,
+      "visibleRule": "connectionType = ado",
+      "properties": {
+        "EditableOptions": "True"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.versionAdo"
+    },
+    {
+      "name": "downloadPath",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.downloadPath",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.downloadPath"
+    }
+  ],
+  "dataSourceBindings": [
+    {
+      "target": "project",
+      "endpointId": "$(connection)",
+      "dataSourceName": "Projects",
+      "resultTemplate": "{ \"Value\" : \"{{{id}}}\", \"DisplayValue\" : \"{{{name}}}\" }"
+    },
+    {
+      "target": "definition",
+      "endpointId": "$(connection)",
+      "dataSourceName": "Repositories",
+      "parameters": {
+        "project": "$(project)"
+      },
+      "resultTemplate": "{ \"Value\" : \"{{{id}}}\", \"DisplayValue\" : \"{{{name}}}\" }"
+    },
+    {
+      "target": "branch",
+      "endpointId": "$(connection)",
+      "dataSourceName": "Branches",
+      "parameters": {
+        "project": "$(project)",
+        "definition": "$(definition)"
+      },
+      "resultTemplate": "{ \"Value\" : \"{{{ #stringReplace 'refs/heads/' '' name}}}\", \"DisplayValue\" : \"{{{ #stringReplace 'refs/heads/' '' name}}}\" }"
+    },
+    {
+      "target": "version",
+      "endpointId": "$(connection)",
+      "dataSourceName": "GitCommits",
+      "parameters": {
+        "project": "$(project)",
+        "definition": "$(definition)",
+        "branch": "$(branch)"
+      },
+      "resultTemplate": "{ \"Value\" : \"{{{commitId}}}\", \"DisplayValue\" : \"{{{ #subString 0 8 commitId }}}\" }"
+    },
+    {
+      "target": "projectAdo",
+      "endpointId": "$(azureDevOpsServiceConnection)",
+      "dataSourceName": "Projects",
+      "resultTemplate": "{ \"Value\" : \"{{{id}}}\", \"DisplayValue\" : \"{{{name}}}\" }",
+      "parameters": {
+        "top": 1000
+      }
+    },
+    {
+      "target": "definitionAdo",
+      "endpointId": "$(azureDevOpsServiceConnection)",
+      "dataSourceName": "Repositories",
+      "parameters": {
+        "project": "$(projectAdo)"
+      },
+      "resultTemplate": "{ \"Value\" : \"{{{id}}}\", \"DisplayValue\" : \"{{{name}}}\" }"
+    },
+    {
+      "target": "branchAdo",
+      "endpointId": "$(azureDevOpsServiceConnection)",
+      "dataSourceName": "Branches",
+      "parameters": {
+        "project": "$(projectAdo)",
+        "definition": "$(definitionAdo)"
+      },
+      "resultTemplate": "{ \"Value\" : \"{{{ #stringReplace 'refs/heads/' '' name}}}\", \"DisplayValue\" : \"{{{ #stringReplace 'refs/heads/' '' name}}}\" }"
+    },
+    {
+      "target": "versionAdo",
+      "endpointId": "$(azureDevOpsServiceConnection)",
+      "dataSourceName": "GitCommits",
+      "parameters": {
+        "project": "$(projectAdo)",
+        "definition": "$(definitionAdo)",
+        "branch": "$(branchAdo)"
+      },
+      "resultTemplate": "{ \"Value\" : \"{{{commitId}}}\", \"DisplayValue\" : \"{{{ #subString 0 8 commitId }}}\" }"
+    }
+  ],
+  "execution": {
+    "Node16": {
+      "target": "downloadTfGit.js",
+      "argumentFormat": ""
+    },
+    "Node20": {
+      "target": "downloadTfGit.js",
+      "argumentFormat": ""
+    },
+    "Node24": {
+      "target": "downloadTfGit.js",
+      "argumentFormat": ""
+    }
+  }
+}
