@@ -8,8 +8,8 @@
   "author": "ms-vscs-rm",
   "version": {
     "Major": 16,
-    "Minor": 281,
-    "Patch": 0
+    "Minor": 284,
+    "Patch": 4
   },
   "demands": [],
   "minimumAgentVersion": "2.206.1",
@@ -48,7 +48,7 @@
       "name": "project",
       "type": "pickList",
       "label": "ms-resource:loc.input.label.project",
-      "defaultValue": "$(System.TeamProjectId)",
+      "defaultValue": "",
       "required": true,
       "properties": {
         "EditableOptions": "True"
@@ -83,37 +83,37 @@
     {
       "name": "projectAdo",
       "type": "pickList",
-      "label": "ms-resource:loc.input.label.project",
+      "label": "ms-resource:loc.input.label.projectAdo",
       "defaultValue": "",
       "required": true,
       "properties": {
         "EditableOptions": "True"
       },
-      "helpMarkDown": "ms-resource:loc.input.help.project",
+      "helpMarkDown": "ms-resource:loc.input.help.projectAdo",
       "visibleRule": "connectionType = ado"
     },
     {
       "name": "buildDefinitionAdo",
       "type": "pickList",
-      "label": "ms-resource:loc.input.label.definition",
+      "label": "ms-resource:loc.input.label.buildDefinitionAdo",
       "defaultValue": "",
       "required": true,
       "properties": {
         "EditableOptions": "True"
       },
-      "helpMarkDown": "ms-resource:loc.input.help.definition",
+      "helpMarkDown": "ms-resource:loc.input.help.buildDefinitionAdo",
       "visibleRule": "connectionType = ado"
     },
     {
       "name": "versionAdo",
       "type": "pickList",
-      "label": "ms-resource:loc.input.label.version",
+      "label": "ms-resource:loc.input.label.versionAdo",
       "defaultValue": "",
       "required": true,
       "properties": {
         "EditableOptions": "True"
       },
-      "helpMarkDown": "ms-resource:loc.input.help.version",
+      "helpMarkDown": "ms-resource:loc.input.help.versionAdo",
       "visibleRule": "connectionType = ado"
     },
     {
@@ -206,8 +206,8 @@
     }
   },
   "messages": {
-    "DownloadArtifacts": "Downloading artifacts from : %s",
-    "ArtifactsSuccessfullyDownloaded": "Successfully downloaded artifacts to %s",
-    "UnsupportedArtifactType": "Unsupported artifact type: %s"
+    "DownloadArtifacts": "ms-resource:loc.messages.DownloadArtifacts",
+    "ArtifactsSuccessfullyDownloaded": "ms-resource:loc.messages.ArtifactsSuccessfullyDownloaded",
+    "UnsupportedArtifactType": "ms-resource:loc.messages.UnsupportedArtifactType"
   }
 }

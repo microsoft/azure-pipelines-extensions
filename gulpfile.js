@@ -73,6 +73,24 @@ gulp.task("clean", function (cb) {
 });
 
 gulp.task("compilePS", gulp.series("clean", function () {
+    const taskAreas = options.testAreaPath === undefined
+        ? [ExtensionFolder]
+        : options.testAreaPath.trim().split(',').filter(Boolean).map((area) => path.join(ExtensionFolder, area));
+    const taskRoots = taskAreas.map((area) => path.resolve(area));
+    const taskJsonFiles = shell.find(ExtensionFolder)
+        .filter((file) => /(?:^|[\\/])task\.json$/i.test(file))
+        .filter((file) => taskRoots.some((root) => {
+            const relativePath = path.relative(root, path.resolve(file));
+            return relativePath && relativePath !== '..' && !relativePath.startsWith(`..${path.sep}`) && !path.isAbsolute(relativePath);
+        }));
+
+    taskJsonFiles.forEach((taskJsonPath) => {
+        const taskPath = path.dirname(path.resolve(taskJsonPath));
+        const task = JSON.parse(fs.readFileSync(taskJsonPath, 'utf8'));
+        util.createTaskLocJson(taskPath);
+        util.createResjson(task, taskPath);
+    });
+
     if (options.testAreaPath === undefined) {
         return gulp.src(sourcePaths, { base: ".", encoding: false }).pipe(gulp.dest(_buildRoot));
     } else {
