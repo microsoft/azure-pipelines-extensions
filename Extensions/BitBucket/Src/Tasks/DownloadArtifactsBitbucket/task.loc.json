@@ -1,0 +1,114 @@
+{
+  "id": "A4CD16BE-6028-4077-8015-34F008F55477",
+  "name": "DownloadArtifactsBitbucket",
+  "friendlyName": "ms-resource:loc.friendlyName",
+  "description": "ms-resource:loc.description",
+  "author": "ms-vscs-rm",
+  "helpMarkDown": "ms-resource:loc.helpMarkDown",
+  "category": "Utility",
+  "visibility": [
+    "Build",
+    "Release"
+  ],
+  "demands": [],
+  "version": {
+    "Major": 15,
+    "Minor": 284,
+    "Patch": 0
+  },
+  "minimumAgentVersion": "2.206.1",
+  "instanceNameFormat": "ms-resource:loc.instanceNameFormat",
+  "inputs": [
+    {
+      "name": "connection",
+      "type": "connectedService:Bitbucket",
+      "label": "ms-resource:loc.input.label.connection",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.connection"
+    },
+    {
+      "name": "definition",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.definition",
+      "defaultValue": "",
+      "required": true,
+      "properties": {
+        "EditableOptions": "True"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.definition"
+    },
+    {
+      "name": "branch",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.branch",
+      "defaultValue": "",
+      "required": true,
+      "properties": {
+        "EditableOptions": "True"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.branch"
+    },
+    {
+      "name": "version",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.version",
+      "defaultValue": "",
+      "required": true,
+      "properties": {
+        "EditableOptions": "True"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.version"
+    },
+    {
+      "name": "downloadPath",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.downloadPath",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.downloadPath"
+    }
+  ],
+  "dataSourceBindings": [
+    {
+      "target": "definition",
+      "endpointId": "$(connection)",
+      "dataSourceName": "Repositories",
+      "parameters": {},
+      "resultTemplate": "{ \"Value\" : \"{{{full_name}}}\", \"DisplayValue\" : \"{{{full_name}}}\" }"
+    },
+    {
+      "target": "branch",
+      "endpointId": "$(connection)",
+      "dataSourceName": "Branches",
+      "parameters": {
+        "definition": "$(definition)"
+      },
+      "resultTemplate": "{ \"Value\" : \"{{{name}}}\", \"DisplayValue\" : \"{{{name}}}\" }"
+    },
+    {
+      "target": "version",
+      "endpointId": "$(connection)",
+      "dataSourceName": "Commits",
+      "parameters": {
+        "definition": "$(definition)",
+        "branch": "$(branch)"
+      },
+      "resultTemplate": "{ \"Value\" : \"{{{hash}}}\", \"DisplayValue\" : \"{{{hash}}}\" }"
+    }
+  ],
+  "execution": {
+    "Node16": {
+      "target": "downloadBitbucket.js",
+      "argumentFormat": ""
+    },
+    "Node20_1": {
+      "target": "downloadBitbucket.js",
+      "argumentFormat": ""
+    },
+    "Node24": {
+      "target": "downloadBitbucket.js",
+      "argumentFormat": ""
+    }
+  }
+}

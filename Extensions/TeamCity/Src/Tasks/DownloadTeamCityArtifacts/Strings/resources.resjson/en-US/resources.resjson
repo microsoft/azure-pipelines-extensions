@@ -11,7 +11,7 @@
   "loc.input.help.definition": "Select the build configuration",
   "loc.input.label.version": "Build",
   "loc.input.help.version": "Build Id",
-  "loc.input.label.itemPattern": "Download Filter",
+  "loc.input.label.itemPattern": "Item Pattern",
   "loc.input.help.itemPattern": "Minimatch pattern to filter files to be downloaded. To download all files within artifact drop use drop/**",
   "loc.input.label.downloadPath": "Destination directory",
   "loc.input.help.downloadPath": "Path on the agent machine where the artifact will be downloaded",

@@ -115,6 +115,7 @@
     }
   },
   "messages": {
-    "DownloadArtifacts": "ms-resource:loc.messages.DownloadArtifacts"
+    "DownloadArtifacts": "ms-resource:loc.messages.DownloadArtifacts",
+    "ArtifactsSuccessfullyDownloaded": "ms-resource:loc.messages.ArtifactsSuccessfullyDownloaded"
   }
 }
