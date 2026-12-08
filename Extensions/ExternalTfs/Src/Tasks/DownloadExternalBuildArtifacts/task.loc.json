@@ -8,8 +8,8 @@
   "author": "ms-vscs-rm",
   "version": {
     "Major": 16,
-    "Minor": 281,
-    "Patch": 0
+    "Minor": 284,
+    "Patch": 5
   },
   "demands": [],
   "minimumAgentVersion": "2.206.1",

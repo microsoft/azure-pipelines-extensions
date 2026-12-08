@@ -1,5 +1,6 @@
 {
   "name": "DownloadExternalBuildArtifacts",
+  "version": "16.284.5",
   "main": "download.js",
   "dependencies": {
     "@azure/msal-node": "^3.7.3",

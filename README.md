@@ -36,6 +36,7 @@ In order to build and package extensions you will need to install some dependenc
 - After `gulp build`, run `npm run test:brace-expansion -- --build` to check the corresponding dependencies in the extension build output.
 - `npm run test:handlebars` checks that the installed ArtifactEngine and artifact download task dependencies use Handlebars 4.7.10 or newer and exercises prototype-constructor lookup regressions plus normal template rendering.
 - After `gulp build`, run `npm run test:handlebars -- --build` to check the corresponding dependencies in the extension build output.
+- After installing dependencies in all package folders, run `npm run test:cross-spawn` to verify dependency versions and Windows argument forwarding. After `gulp build`, use `node scripts/test-cross-spawn.js --build` to check the extension build output.
 
 ### Linting
 

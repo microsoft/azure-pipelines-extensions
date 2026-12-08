@@ -1,6 +1,6 @@
 {
   "name": "azure-pipelines-extensions",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Azure Pipelines Extensions is a collection of extensions for Azure Pipelines.",
   "author": "Microsoft",
   "license": "MIT",
@@ -17,6 +17,7 @@
     "test": "gulp test",
     "test:brace-expansion": "node scripts/test-brace-expansion.js",
     "test:handlebars": "node scripts/test-handlebars.js",
+    "test:cross-spawn": "node scripts/test-cross-spawn.js",
     "lint": "oxlint Extensions gulpfile.js package.js package-utils.js",
     "lint:fix": "oxlint Extensions gulpfile.js package.js package-utils.js --fix"
   },
@@ -46,6 +47,7 @@
     "xml2js": "^0.6.2"
   },
   "overrides": {
+    "cross-spawn": "^7.1.0",
     "picomatch": "2.3.2",
     "qs": "^6.14.2",
     "serialize-javascript": "^7.0.5",

@@ -1,5 +1,6 @@
 {
   "name": "DownloadArtifactsTfsGit",
+  "version": "16.284.5",
   "main": "download.js",
   "dependencies": {
     "@azure/msal-node": "^2.7.0",
