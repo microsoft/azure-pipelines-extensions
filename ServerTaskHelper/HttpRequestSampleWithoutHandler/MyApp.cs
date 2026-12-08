@@ -8,7 +8,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading;
 using System.Threading.Tasks;
-using Microsoft.Internal.AntiSSRF;
+using Microsoft.Security.AntiSSRF;
 
 namespace HttpRequestSampleWithoutHandler
 {
@@ -45,7 +45,8 @@ namespace HttpRequestSampleWithoutHandler
             var pageData = new FileStream(logFileName, FileMode.CreateNew);
             var pageWriter = new StreamWriter(pageData, System.Text.Encoding.UTF8);
 
-            using (var httpClient = new HttpClient())
+            var policy = new AntiSSRFPolicy(PolicyConfigOptions.ExternalOnlyLatest);
+            using (var httpClient = new HttpClient(policy.GetHandler()))
             {
                 try
                 {
@@ -180,10 +181,7 @@ namespace HttpRequestSampleWithoutHandler
 
             var appendTaskLogUrl = string.Format(AppendLogContentUrl, planUri, projectId, hubName, planId, taskLogId);
 
-            // AntiSSRFPolicy is used to validate the URL to prevent SSRF attacks.
-            var policy = new AntiSSRFPolicy();
-            policy.SetDefaults();
-            if (URIValidate.InDomain(appendTaskLogUrl, new string[] { "trusted-domain.com" }))
+            if (URIValidator.InDomain(appendTaskLogUrl, new string[] { "trusted-domain.com" }))
             {
                 using (var fs = File.Open(logFilePath, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {

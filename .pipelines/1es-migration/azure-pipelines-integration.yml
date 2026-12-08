@@ -78,7 +78,7 @@ extends:
             versionSpec: '20.x'
 
         - task: NpmAuthenticate@0
-          displayName: 'npm authenticate (internal feed)'
+          displayName: 'Authenticate npm with Azure Artifacts feed'
           inputs:
             workingFile: '$(Build.SourcesDirectory)/.npmrc'
 
@@ -115,7 +115,7 @@ extends:
             script: 'gulp build --test'
             workingDirectory: '$(Build.SourcesDirectory)'
           env:
-            npm_config_registry: 'https://pkgs.dev.azure.com/mseng/PipelineTools/_packaging/PipelineTools_PublicPackages/npm/registry/'
+            npm_config_registry: 'https://pkgs.dev.azure.com/artifacts-public/AzurePipelines/_packaging/extensions/npm/registry/'
             npm_config_userconfig: '$(Build.SourcesDirectory)/.npmrc'
 
         - task: PowerShell@2
@@ -189,7 +189,7 @@ extends:
             versionSpec: '20.x'
 
         - task: NpmAuthenticate@0
-          displayName: 'Authenticate npm with internal feed'
+          displayName: 'Authenticate npm with Azure Artifacts feed'
           inputs:
             workingFile: '$(Build.SourcesDirectory)/.npmrc'
 
