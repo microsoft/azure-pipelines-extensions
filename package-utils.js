@@ -71,19 +71,19 @@ function writeJsonFile(filePath, value) {
     return true;
 }
 
+const localizedTaskProperties = ['friendlyName', 'helpMarkDown', 'description', 'instanceNameFormat', 'releaseNotes'];
+
 function createTaskLocJson(taskPath) {
     const taskLoc = JSON.parse(fs.readFileSync(path.join(taskPath, 'task.json'), 'utf8'));
-    taskLoc.friendlyName = 'ms-resource:loc.friendlyName';
-    taskLoc.helpMarkDown = 'ms-resource:loc.helpMarkDown';
-    taskLoc.description = 'ms-resource:loc.description';
-    taskLoc.instanceNameFormat = 'ms-resource:loc.instanceNameFormat';
-    if (Object.hasOwn(taskLoc, 'releaseNotes')) {
-        taskLoc.releaseNotes = 'ms-resource:loc.releaseNotes';
+    for (const property of localizedTaskProperties) {
+        if (Object.hasOwn(taskLoc, property)) {
+            taskLoc[property] = `ms-resource:loc.${property}`;
+        }
     }
 
     if (taskLoc.groups) {
         taskLoc.groups.forEach((group) => {
-            if (group.name) {
+            if (group.name && Object.hasOwn(group, 'displayName')) {
                 group.displayName = `ms-resource:loc.group.displayName.${group.name}`;
             }
         });
@@ -91,11 +91,14 @@ function createTaskLocJson(taskPath) {
 
     if (taskLoc.inputs) {
         taskLoc.inputs.forEach((input) => {
-            if (input.name) {
+            if (!input.name) {
+                return;
+            }
+            if (Object.hasOwn(input, 'label')) {
                 input.label = `ms-resource:loc.input.label.${input.name}`;
-                if (input.helpMarkDown) {
-                    input.helpMarkDown = `ms-resource:loc.input.help.${input.name}`;
-                }
+            }
+            if (input.helpMarkDown) {
+                input.helpMarkDown = `ms-resource:loc.input.help.${input.name}`;
             }
         });
     }
@@ -112,7 +115,7 @@ exports.createTaskLocJson = createTaskLocJson;
 
 function createResjson(task, taskPath) {
     const resources = {};
-    for (const property of ['friendlyName', 'helpMarkDown', 'description', 'instanceNameFormat', 'releaseNotes']) {
+    for (const property of localizedTaskProperties) {
         if (Object.hasOwn(task, property)) {
             resources[`loc.${property}`] = task[property];
         }
@@ -120,7 +123,7 @@ function createResjson(task, taskPath) {
 
     if (task.groups) {
         task.groups.forEach((group) => {
-            if (group.name) {
+            if (group.name && Object.hasOwn(group, 'displayName')) {
                 resources[`loc.group.displayName.${group.name}`] = group.displayName;
             }
         });
@@ -128,11 +131,14 @@ function createResjson(task, taskPath) {
 
     if (task.inputs) {
         task.inputs.forEach((input) => {
-            if (input.name) {
+            if (!input.name) {
+                return;
+            }
+            if (Object.hasOwn(input, 'label')) {
                 resources[`loc.input.label.${input.name}`] = input.label;
-                if (input.helpMarkDown) {
-                    resources[`loc.input.help.${input.name}`] = input.helpMarkDown;
-                }
+            }
+            if (input.helpMarkDown) {
+                resources[`loc.input.help.${input.name}`] = input.helpMarkDown;
             }
         });
     }

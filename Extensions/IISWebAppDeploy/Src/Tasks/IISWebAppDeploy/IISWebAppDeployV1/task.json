@@ -3,6 +3,7 @@
   "name": "IISWebAppDeploy",
   "friendlyName": "WinRM - IIS Web App Deployment",
   "description": "Connect via WinRM, to deploy Web project locally on IIS, using Web Deploy",
+  "helpMarkDown": "[More Information](https://github.com/microsoft/azure-pipelines-extensions/blob/master/Extensions/IISWebAppDeploy/Src/Tasks/IISWebAppDeploy/IISWebAppDeployV1/README_IISAppDeploy.md)",
   "author": "Microsoft Corporation",
   "version": {
     "Major": 1,

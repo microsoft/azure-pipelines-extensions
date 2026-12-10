@@ -3,6 +3,7 @@
   "name": "IISWebAppDeploy",
   "friendlyName": "ms-resource:loc.friendlyName",
   "description": "ms-resource:loc.description",
+  "helpMarkDown": "ms-resource:loc.helpMarkDown",
   "author": "Microsoft Corporation",
   "version": {
     "Major": 1,
@@ -163,6 +164,5 @@
       "argumentFormat": "",
       "workingDirectory": "$(currentDirectory)"
     }
-  },
-  "helpMarkDown": "ms-resource:loc.helpMarkDown"
+  }
 }
