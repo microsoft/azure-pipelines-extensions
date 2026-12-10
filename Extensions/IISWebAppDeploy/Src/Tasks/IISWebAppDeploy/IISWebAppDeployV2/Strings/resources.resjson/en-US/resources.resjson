@@ -1,6 +1,6 @@
 {
   "loc.friendlyName": "WinRM - IIS Web App Deployment",
-  "loc.helpMarkDown": "[More Information](http://aka.ms/IISWebDeploy)",
+  "loc.helpMarkDown": "[More Information](https://github.com/microsoft/azure-pipelines-extensions/blob/master/Extensions/IISWebAppDeploy/Src/Tasks/IISWebAppDeploy/IISWebAppDeployV2/README_IISAppDeploy.md)",
   "loc.description": "Connect via WinRM, to deploy Web project locally on IIS, using Web Deploy",
   "loc.instanceNameFormat": "Deploy IIS App: $(WebDeployPackage)",
   "loc.releaseNotes": "What's new in Version 2.0: <br/>&nbsp;&nbsp; Supported the task on PS3 Handler",

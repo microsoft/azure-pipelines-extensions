@@ -1,5 +1,6 @@
 {
   "loc.friendlyName": "WinRM - IIS Web App Deployment",
+  "loc.helpMarkDown": "[More Information](https://github.com/microsoft/azure-pipelines-extensions/blob/master/Extensions/IISWebAppDeploy/Src/Tasks/IISWebAppDeploy/IISWebAppDeployV1/README_IISAppDeploy.md)",
   "loc.description": "Connect via WinRM, to deploy Web project locally on IIS, using Web Deploy",
   "loc.instanceNameFormat": "Deploy IIS App: $(WebDeployPackage)",
   "loc.group.displayName.deployment": "Deployment",
