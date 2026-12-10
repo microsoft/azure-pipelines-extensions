@@ -1,0 +1,255 @@
+{
+  "id": "063c7649-4934-49e8-9eac-37121fe7e350",
+  "name": "SqlDacpacDeploy",
+  "friendlyName": "ms-resource:loc.friendlyName",
+  "description": "ms-resource:loc.description",
+  "helpMarkDown": "ms-resource:loc.helpMarkDown",
+  "category": "Deploy",
+  "visibility": [
+    "Build",
+    "Release"
+  ],
+  "runsOn": [
+    "Agent"
+  ],
+  "author": "Microsoft Corporation",
+  "version": {
+    "Major": 2,
+    "Minor": 284,
+    "Patch": 16
+  },
+  "demands": [],
+  "releaseNotes": "ms-resource:loc.releaseNotes",
+  "minimumAgentVersion": "1.95.0",
+  "groups": [
+    {
+      "name": "target",
+      "displayName": "ms-resource:loc.group.displayName.target",
+      "isExpanded": true
+    },
+    {
+      "name": "advanced",
+      "displayName": "ms-resource:loc.group.displayName.advanced",
+      "isExpanded": false
+    }
+  ],
+  "inputs": [
+    {
+      "name": "machinesList",
+      "type": "multiLine",
+      "label": "ms-resource:loc.input.label.machinesList",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.machinesList"
+    },
+    {
+      "name": "AdminUserName",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.AdminUserName",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.AdminUserName"
+    },
+    {
+      "name": "AdminPassword",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.AdminPassword",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.AdminPassword"
+    },
+    {
+      "name": "WinRMProtocol",
+      "type": "radio",
+      "label": "ms-resource:loc.input.label.WinRMProtocol",
+      "required": false,
+      "defaultValue": "Https",
+      "options": {
+        "Http": "HTTP",
+        "Https": "HTTPS"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.WinRMProtocol"
+    },
+    {
+      "name": "TestCertificate",
+      "type": "boolean",
+      "label": "ms-resource:loc.input.label.TestCertificate",
+      "defaultValue": "true",
+      "visibleRule": "WinRMProtocol = Https",
+      "required": false,
+      "helpMarkDown": "ms-resource:loc.input.help.TestCertificate"
+    },
+    {
+      "name": "TaskType",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.TaskType",
+      "required": true,
+      "groupName": "target",
+      "defaultValue": "dacpac",
+      "options": {
+        "dacpac": "Sql Dacpac",
+        "sqlQuery": "Sql Query File",
+        "sqlInline": "Inline Sql"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.TaskType"
+    },
+    {
+      "name": "DacpacFile",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.DacpacFile",
+      "required": true,
+      "groupName": "target",
+      "visibleRule": "TaskType = dacpac",
+      "defaultValue": "",
+      "helpMarkDown": "ms-resource:loc.input.help.DacpacFile"
+    },
+    {
+      "name": "SqlFile",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.SqlFile",
+      "required": true,
+      "groupName": "target",
+      "visibleRule": "TaskType = sqlQuery",
+      "defaultValue": "",
+      "helpMarkDown": "ms-resource:loc.input.help.SqlFile"
+    },
+    {
+      "name": "InlineSql",
+      "type": "multiLine",
+      "label": "ms-resource:loc.input.label.InlineSql",
+      "required": true,
+      "groupName": "target",
+      "visibleRule": "TaskType = sqlInline",
+      "defaultValue": "",
+      "properties": {
+        "resizable": "true",
+        "rows": "10"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.InlineSql"
+    },
+    {
+      "name": "TargetMethod",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.TargetMethod",
+      "required": true,
+      "groupName": "target",
+      "defaultValue": "server",
+      "visibleRule": "TaskType = dacpac",
+      "options": {
+        "server": "Server",
+        "connectionString": "Connection String",
+        "publishProfile": "Publish Profile"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.TargetMethod"
+    },
+    {
+      "name": "ServerName",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.ServerName",
+      "required": true,
+      "groupName": "target",
+      "defaultValue": "localhost",
+      "visibleRule": "TargetMethod = server || TaskType = sqlQuery || TaskType = sqlInline",
+      "helpMarkDown": "ms-resource:loc.input.help.ServerName"
+    },
+    {
+      "name": "DatabaseName",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.DatabaseName",
+      "required": true,
+      "groupName": "target",
+      "defaultValue": "",
+      "visibleRule": "TargetMethod = server || TaskType = sqlQuery || TaskType = sqlInline",
+      "helpMarkDown": "ms-resource:loc.input.help.DatabaseName"
+    },
+    {
+      "name": "AuthScheme",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.AuthScheme",
+      "required": true,
+      "groupName": "target",
+      "defaultValue": "Windows Authentication",
+      "visibleRule": "TargetMethod = server || TaskType = sqlQuery || TaskType = sqlInline",
+      "options": {
+        "windowsAuthentication": "Windows Authentication",
+        "sqlServerAuthentication": "SQL Server Authentication"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.AuthScheme"
+    },
+    {
+      "name": "SqlUsername",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.SqlUsername",
+      "required": true,
+      "groupName": "target",
+      "defaultValue": "",
+      "visibleRule": "AuthScheme = sqlServerAuthentication",
+      "helpMarkDown": "ms-resource:loc.input.help.SqlUsername"
+    },
+    {
+      "name": "SqlPassword",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.SqlPassword",
+      "required": true,
+      "groupName": "target",
+      "defaultValue": "",
+      "visibleRule": "AuthScheme = sqlServerAuthentication",
+      "helpMarkDown": "ms-resource:loc.input.help.SqlPassword"
+    },
+    {
+      "name": "ConnectionString",
+      "type": "multiLine",
+      "label": "ms-resource:loc.input.label.ConnectionString",
+      "required": true,
+      "groupName": "target",
+      "defaultValue": "",
+      "visibleRule": "TargetMethod = connectionString",
+      "helpMarkDown": "ms-resource:loc.input.help.ConnectionString"
+    },
+    {
+      "name": "PublishProfile",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.PublishProfile",
+      "required": false,
+      "groupName": "target",
+      "defaultValue": "",
+      "visibleRule": "TaskType = dacpac",
+      "helpMarkDown": "ms-resource:loc.input.help.PublishProfile"
+    },
+    {
+      "name": "AdditionalArguments",
+      "type": "multiLine",
+      "label": "ms-resource:loc.input.label.AdditionalArguments",
+      "required": false,
+      "groupName": "target",
+      "defaultValue": "",
+      "visibleRule": "TaskType = dacpac",
+      "helpMarkDown": "ms-resource:loc.input.help.AdditionalArguments"
+    },
+    {
+      "name": "AdditionalArgumentsSql",
+      "type": "multiLine",
+      "label": "ms-resource:loc.input.label.AdditionalArgumentsSql",
+      "required": false,
+      "groupName": "target",
+      "defaultValue": "",
+      "visibleRule": "TaskType = sqlQuery || TaskType = sqlInline",
+      "helpMarkDown": "ms-resource:loc.input.help.AdditionalArgumentsSql"
+    },
+    {
+      "name": "DeployInParallel",
+      "type": "boolean",
+      "label": "ms-resource:loc.input.label.DeployInParallel",
+      "defaultValue": "true",
+      "required": false,
+      "groupName": "advanced",
+      "helpMarkDown": "ms-resource:loc.input.help.DeployInParallel"
+    }
+  ],
+  "instanceNameFormat": "ms-resource:loc.instanceNameFormat",
+  "execution": {
+    "PowerShell3": {
+      "target": "Main.ps1"
+    }
+  }
+}

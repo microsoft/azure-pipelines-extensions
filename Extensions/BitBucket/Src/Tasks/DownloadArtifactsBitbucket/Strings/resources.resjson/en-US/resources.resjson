@@ -1,0 +1,16 @@
+{
+  "loc.friendlyName": "Download Artifacts - Bitbucket",
+  "loc.helpMarkDown": "[More Information](https://marketplace.visualstudio.com/items?itemName=ms-vscs-rm.vss-services-bitbucket)",
+  "loc.description": "Download Bitbucket code repository using clone",
+  "loc.instanceNameFormat": "Download Artifacts - Bitbucket",
+  "loc.input.label.connection": "Bitbucket Connection",
+  "loc.input.help.connection": "Bitbucket service connection",
+  "loc.input.label.definition": "Repository",
+  "loc.input.help.definition": "Bitbucket repository id",
+  "loc.input.label.branch": "Branch",
+  "loc.input.help.branch": "Branch to checkout",
+  "loc.input.label.version": "Commit Id",
+  "loc.input.help.version": "Commit id",
+  "loc.input.label.downloadPath": "Download Path",
+  "loc.input.help.downloadPath": "Path on the agent machine where the artifacts will be downloaded"
+}

@@ -1,0 +1,361 @@
+{
+  "id": "6f650d20-9c5d-4cce-ad66-e68742ceadf5",
+  "name": "Ansible",
+  "friendlyName": "ms-resource:loc.friendlyName",
+  "description": "ms-resource:loc.description",
+  "helpMarkDown": "ms-resource:loc.helpMarkDown",
+  "category": "Deploy",
+  "visibility": [
+    "Build",
+    "Release"
+  ],
+  "runsOn": [
+    "Agent",
+    "DeploymentGroup"
+  ],
+  "author": "Microsoft Corporation",
+  "version": {
+    "Major": 0,
+    "Minor": 284,
+    "Patch": 17
+  },
+  "demands": [],
+  "minimumAgentVersion": "2.206.1",
+  "instanceNameFormat": "ms-resource:loc.instanceNameFormat",
+  "groups": [
+    {
+      "name": "playbookRemoteMachine",
+      "displayName": "ms-resource:loc.group.displayName.playbookRemoteMachine",
+      "isExpanded": true,
+      "visibleRule": "ansibleInterface = remoteMachine"
+    },
+    {
+      "name": "inventoryRemoteMachine",
+      "displayName": "ms-resource:loc.group.displayName.inventoryRemoteMachine",
+      "isExpanded": true,
+      "visibleRule": "ansibleInterface = remoteMachine"
+    },
+    {
+      "name": "playbookAgentMachine",
+      "displayName": "ms-resource:loc.group.displayName.playbookAgentMachine",
+      "isExpanded": true,
+      "visibleRule": "ansibleInterface = agentMachine"
+    },
+    {
+      "name": "inventoryAgentMachine",
+      "displayName": "ms-resource:loc.group.displayName.inventoryAgentMachine",
+      "isExpanded": true,
+      "visibleRule": "ansibleInterface = agentMachine"
+    },
+    {
+      "name": "advanced",
+      "displayName": "ms-resource:loc.group.displayName.advanced",
+      "isExpanded": true
+    }
+  ],
+  "inputs": [
+    {
+      "name": "ansibleInterface",
+      "type": "radio",
+      "label": "ms-resource:loc.input.label.ansibleInterface",
+      "required": true,
+      "defaultValue": "agentMachine",
+      "options": {
+        "agentMachine": "Agent machine",
+        "remoteMachine": "Remote machine"
+      },
+      "helpMarkDown": "ms-resource:loc.input.help.ansibleInterface"
+    },
+    {
+      "name": "connectionOverSsh",
+      "type": "connectedService:ssh",
+      "label": "ms-resource:loc.input.label.connectionOverSsh",
+      "defaultValue": "",
+      "required": true,
+      "visibleRule": "ansibleInterface = remoteMachine",
+      "helpMarkDown": "ms-resource:loc.input.help.connectionOverSsh"
+    },
+    {
+      "name": "playbookSourceRemoteMachine",
+      "type": "radio",
+      "label": "ms-resource:loc.input.label.playbookSourceRemoteMachine",
+      "defaultValue": "agentMachine",
+      "options": {
+        "agentMachine": "Agent machine",
+        "ansibleMachine": "Ansible machine"
+      },
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.playbookSourceRemoteMachine",
+      "groupName": "playbookRemoteMachine"
+    },
+    {
+      "name": "playbookRootRemoteMachine",
+      "type": "filePath",
+      "label": "ms-resource:loc.input.label.playbookRootRemoteMachine",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.playbookRootRemoteMachine",
+      "visibleRule": "playbookSourceRemoteMachine = agentMachine",
+      "groupName": "playbookRemoteMachine"
+    },
+    {
+      "name": "playbookPathLinkedArtifactOnRemoteMachine",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.playbookPathLinkedArtifactOnRemoteMachine",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.playbookPathLinkedArtifactOnRemoteMachine",
+      "visibleRule": "playbookSourceRemoteMachine = agentMachine",
+      "groupName": "playbookRemoteMachine"
+    },
+    {
+      "name": "playbookPathAnsibleMachineOnRemoteMachine",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.playbookPathAnsibleMachineOnRemoteMachine",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.playbookPathAnsibleMachineOnRemoteMachine",
+      "visibleRule": "playbookSourceRemoteMachine = ansibleMachine",
+      "groupName": "playbookRemoteMachine"
+    },
+    {
+      "name": "playbookPathOnAgentMachine",
+      "type": "filePath",
+      "label": "ms-resource:loc.input.label.playbookPathOnAgentMachine",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.playbookPathOnAgentMachine",
+      "groupName": "playbookAgentMachine"
+    },
+    {
+      "name": "inventoriesRemoteMachine",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.inventoriesRemoteMachine",
+      "defaultValue": "noInventory",
+      "options": {
+        "noInventory": "Use default inventory file",
+        "file": "File",
+        "hostList": "Host list",
+        "inlineContent": "Inline"
+      },
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.inventoriesRemoteMachine",
+      "groupName": "inventoryRemoteMachine"
+    },
+    {
+      "name": "inventoryFileSourceRemoteMachine",
+      "type": "radio",
+      "label": "ms-resource:loc.input.label.inventoryFileSourceRemoteMachine",
+      "defaultValue": "agentMachine",
+      "options": {
+        "agentMachine": "Agent machine",
+        "ansibleMachine": "Ansible machine"
+      },
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.inventoryFileSourceRemoteMachine",
+      "visibleRule": "inventoriesRemoteMachine = file",
+      "groupName": "inventoryRemoteMachine"
+    },
+    {
+      "name": "inventoryFileLinkedArtifactOnRemoteMachine",
+      "type": "filePath",
+      "label": "ms-resource:loc.input.label.inventoryFileLinkedArtifactOnRemoteMachine",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.inventoryFileLinkedArtifactOnRemoteMachine",
+      "visibleRule": "inventoryFileSourceRemoteMachine = agentMachine",
+      "groupName": "inventoryRemoteMachine"
+    },
+    {
+      "name": "inventoryFileAnsibleMachineOnRemoteMachine",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.inventoryFileAnsibleMachineOnRemoteMachine",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.inventoryFileAnsibleMachineOnRemoteMachine",
+      "visibleRule": "inventoryFileSourceRemoteMachine = ansibleMachine",
+      "groupName": "inventoryRemoteMachine"
+    },
+    {
+      "name": "inventoryHostListRemoteMachine",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.inventoryHostListRemoteMachine",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.inventoryHostListRemoteMachine",
+      "visibleRule": "inventoriesRemoteMachine = hostList",
+      "groupName": "inventoryRemoteMachine"
+    },
+    {
+      "name": "inventoryInlineDynamicRemoteMachine",
+      "type": "boolean",
+      "label": "ms-resource:loc.input.label.inventoryInlineDynamicRemoteMachine",
+      "defaultValue": false,
+      "required": false,
+      "helpMarkDown": "ms-resource:loc.input.help.inventoryInlineDynamicRemoteMachine",
+      "visibleRule": "inventoriesRemoteMachine = inlineContent",
+      "groupName": "inventoryRemoteMachine"
+    },
+    {
+      "name": "inventoryInlineContentRemoteMachine",
+      "type": "multiLine",
+      "label": "ms-resource:loc.input.label.inventoryInlineContentRemoteMachine",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.inventoryInlineContentRemoteMachine",
+      "visibleRule": "inventoriesRemoteMachine = inlineContent",
+      "groupName": "inventoryRemoteMachine"
+    },
+    {
+      "name": "inventoriesAgentMachine",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.inventoriesAgentMachine",
+      "defaultValue": "noInventory",
+      "options": {
+        "noInventory": "Use default inventory file",
+        "file": "File",
+        "hostList": "Host list",
+        "inlineContent": "Inline"
+      },
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.inventoriesAgentMachine",
+      "groupName": "inventoryAgentMachine"
+    },
+    {
+      "name": "inventoryFileOnAgentMachine",
+      "type": "filePath",
+      "label": "ms-resource:loc.input.label.inventoryFileOnAgentMachine",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.inventoryFileOnAgentMachine",
+      "visibleRule": "inventoriesAgentMachine = file",
+      "groupName": "inventoryAgentMachine"
+    },
+    {
+      "name": "inventoryHostListAgentMachine",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.inventoryHostListAgentMachine",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.inventoryHostListAgentMachine",
+      "visibleRule": "inventoriesAgentMachine = hostList",
+      "groupName": "inventoryAgentMachine"
+    },
+    {
+      "name": "inventoryInlineDynamicAgentMachine",
+      "type": "boolean",
+      "label": "ms-resource:loc.input.label.inventoryInlineDynamicAgentMachine",
+      "defaultValue": false,
+      "required": false,
+      "helpMarkDown": "ms-resource:loc.input.help.inventoryInlineDynamicAgentMachine",
+      "visibleRule": "inventoriesAgentMachine = inlineContent",
+      "groupName": "inventoryAgentMachine"
+    },
+    {
+      "name": "inventoryInlineContentAgentMachine",
+      "type": "multiLine",
+      "label": "ms-resource:loc.input.label.inventoryInlineContentAgentMachine",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "ms-resource:loc.input.help.inventoryInlineContentAgentMachine",
+      "visibleRule": "inventoriesAgentMachine = inlineContent",
+      "groupName": "inventoryAgentMachine"
+    },
+    {
+      "name": "sudoEnabled",
+      "type": "boolean",
+      "label": "ms-resource:loc.input.label.sudoEnabled",
+      "defaultValue": false,
+      "required": false,
+      "helpMarkDown": "ms-resource:loc.input.help.sudoEnabled",
+      "groupName": "advanced"
+    },
+    {
+      "name": "sudoUser",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.sudoUser",
+      "defaultValue": "",
+      "required": false,
+      "helpMarkDown": "ms-resource:loc.input.help.sudoUser",
+      "visibleRule": "sudoEnabled = true",
+      "groupName": "advanced"
+    },
+    {
+      "name": "args",
+      "type": "multiLine",
+      "label": "ms-resource:loc.input.label.args",
+      "defaultValue": "",
+      "required": false,
+      "helpMarkDown": "ms-resource:loc.input.help.args",
+      "groupName": "advanced"
+    },
+    {
+      "name": "failOnStdErr",
+      "type": "boolean",
+      "label": "ms-resource:loc.input.label.failOnStdErr",
+      "required": false,
+      "defaultValue": true,
+      "helpMarkDown": "ms-resource:loc.input.help.failOnStdErr",
+      "groupName": "advanced"
+    },
+    {
+      "name": "connectionAnsibleTower",
+      "type": "connectedService:AnsibleTower",
+      "label": "ms-resource:loc.input.label.connectionAnsibleTower",
+      "defaultValue": "",
+      "required": true,
+      "visibleRule": "ansibleInterface = ansibleTower",
+      "helpMarkDown": "ms-resource:loc.input.help.connectionAnsibleTower"
+    },
+    {
+      "name": "jobTemplateName",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.jobTemplateName",
+      "defaultValue": "",
+      "required": true,
+      "visibleRule": "ansibleInterface = ansibleTower",
+      "helpMarkDown": "ms-resource:loc.input.help.jobTemplateName"
+    }
+  ],
+  "dataSourceBindings": [
+    {
+      "target": "jobTemplateName",
+      "endpointId": "$(connectionAnsibleTower)",
+      "dataSourceName": "JobTemplate"
+    }
+  ],
+  "execution": {
+    "Node16": {
+      "target": "main.js",
+      "argumentFormat": ""
+    },
+    "Node20_1": {
+      "target": "main.js",
+      "argumentFormat": ""
+    },
+    "Node24": {
+      "target": "main.js",
+      "argumentFormat": ""
+    }
+  },
+  "messages": {
+    "UseDefaultPort": "ms-resource:loc.messages.UseDefaultPort",
+    "SettingUpSshConnection": "ms-resource:loc.messages.SettingUpSshConnection",
+    "ConnectionFailed": "ms-resource:loc.messages.ConnectionFailed",
+    "RemoteCopyFailed": "ms-resource:loc.messages.RemoteCopyFailed",
+    "RemoteCmdExecutionErr": "ms-resource:loc.messages.RemoteCmdExecutionErr",
+    "RemoteCmdNonZeroExitCode": "ms-resource:loc.messages.RemoteCmdNonZeroExitCode",
+    "RemoteFileCleanUpFailed": "ms-resource:loc.messages.RemoteFileCleanUpFailed",
+    "JobTemplateNotPresent": "ms-resource:loc.messages.JobTemplateNotPresent",
+    "Ansible_ConstructorFailed": "ms-resource:loc.messages.Ansible_ConstructorFailed",
+    "AnsibleInterfaceNotInitialized": "ms-resource:loc.messages.AnsibleInterfaceNotInitialized",
+    "AnsibleTowerJobFailed": "ms-resource:loc.messages.AnsibleTowerJobFailed",
+    "FailedToGetJobDetails": "ms-resource:loc.messages.FailedToGetJobDetails",
+    "CouldnotLaunchJob": "ms-resource:loc.messages.CouldnotLaunchJob",
+    "AgentOnWindowsMachine": "ms-resource:loc.messages.AgentOnWindowsMachine",
+    "AnisbleNotPresent": "ms-resource:loc.messages.AnisbleNotPresent",
+    "PlaybookRootNotDirectory": "ms-resource:loc.messages.PlaybookRootNotDirectory",
+    "PlaybookNotPresent": "ms-resource:loc.messages.PlaybookNotPresent",
+    "InventoryFileNotPresent": "ms-resource:loc.messages.InventoryFileNotPresent"
+  }
+}

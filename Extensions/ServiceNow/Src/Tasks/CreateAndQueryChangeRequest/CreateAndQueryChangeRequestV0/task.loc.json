@@ -1,0 +1,249 @@
+{
+  "id": "539E1E16-0680-4F8E-85D0-95B6FDE76E8C",
+  "name": "CreateAndQueryChangeRequest",
+  "friendlyName": "ms-resource:loc.friendlyName",
+  "description": "ms-resource:loc.description",
+  "author": "Microsoft",
+  "helpMarkDown": "ms-resource:loc.helpMarkDown",
+  "category": "Utility",
+  "visibility": [
+    "Release"
+  ],
+  "runsOn": [
+    "ServerGate"
+  ],
+  "version": {
+    "Major": 0,
+    "Minor": 284,
+    "Patch": 5
+  },
+  "instanceNameFormat": "ms-resource:loc.instanceNameFormat",
+  "groups": [
+    {
+      "name": "schedule",
+      "displayName": "ms-resource:loc.group.displayName.schedule",
+      "isExpanded": false
+    },
+    {
+      "name": "advancedInputs",
+      "displayName": "ms-resource:loc.group.displayName.advancedInputs",
+      "isExpanded": false
+    },
+    {
+      "name": "completionOptions",
+      "displayName": "ms-resource:loc.group.displayName.completionOptions",
+      "isExpanded": true
+    }
+  ],
+  "inputs": [
+    {
+      "name": "ServiceNowConnection",
+      "type": "connectedService:ServiceNow",
+      "label": "ms-resource:loc.input.label.ServiceNowConnection",
+      "defaultValue": "",
+      "required": "true",
+      "helpMarkDown": "ms-resource:loc.input.help.ServiceNowConnection"
+    },
+    {
+      "name": "shortdescription",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.shortdescription",
+      "required": "true",
+      "defaultValue": "Deployment to $(Release.EnvironmentName) of Release $(Release.ReleaseId)",
+      "helpMarkDown": "ms-resource:loc.input.help.shortdescription"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.description",
+      "required": "false",
+      "defaultValue": "Deployment to $(Release.EnvironmentName) of Release $(Release.ReleaseId)",
+      "helpMarkDown": "ms-resource:loc.input.help.description"
+    },
+    {
+      "name": "category",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.category",
+      "required": "true",
+      "helpMarkDown": "ms-resource:loc.input.help.category",
+      "properties": {
+        "EditableOptions": "True"
+      }
+    },
+    {
+      "name": "priority",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.priority",
+      "required": "true",
+      "helpMarkDown": "ms-resource:loc.input.help.priority",
+      "properties": {
+        "EditableOptions": "True"
+      }
+    },
+    {
+      "name": "risk",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.risk",
+      "required": "true",
+      "helpMarkDown": "ms-resource:loc.input.help.risk",
+      "properties": {
+        "EditableOptions": "True"
+      }
+    },
+    {
+      "name": "impact",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.impact",
+      "required": "true",
+      "helpMarkDown": "ms-resource:loc.input.help.impact",
+      "properties": {
+        "EditableOptions": "True"
+      }
+    },
+    {
+      "name": "configurationitem",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.configurationitem",
+      "required": "false",
+      "defaultValue": "",
+      "helpMarkDown": "ms-resource:loc.input.help.configurationitem",
+      "properties": {
+        "EditableOptions": "True"
+      }
+    },
+    {
+      "name": "assignmentgroup",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.assignmentgroup",
+      "required": "false",
+      "defaultValue": "",
+      "helpMarkDown": "ms-resource:loc.input.help.assignmentgroup",
+      "properties": {
+        "EditableOptions": "True"
+      }
+    },
+    {
+      "name": "schedulestarttime",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.schedulestarttime",
+      "required": "false",
+      "defaultValue": "",
+      "groupName": "schedule",
+      "helpMarkDown": "ms-resource:loc.input.help.schedulestarttime"
+    },
+    {
+      "name": "scheduleendtime",
+      "type": "string",
+      "label": "ms-resource:loc.input.label.scheduleendtime",
+      "required": "false",
+      "defaultValue": "",
+      "groupName": "schedule",
+      "helpMarkDown": "ms-resource:loc.input.help.scheduleendtime"
+    },
+    {
+      "name": "otherParameters",
+      "type": "multiLine",
+      "label": "ms-resource:loc.input.label.otherParameters",
+      "defaultValue": "",
+      "required": "false",
+      "groupName": "advancedInputs",
+      "helpMarkDown": "ms-resource:loc.input.help.otherParameters",
+      "properties": {
+        "editorExtension": "ms.vss-services-azure.azure-servicebus-message-grid"
+      }
+    },
+    {
+      "name": "DesiredExitStatus",
+      "type": "pickList",
+      "label": "ms-resource:loc.input.label.DesiredExitStatus",
+      "required": "true",
+      "groupName": "completionOptions",
+      "helpMarkDown": "ms-resource:loc.input.help.DesiredExitStatus",
+      "properties": {
+        "EditableOptions": "True"
+      }
+    }
+  ],
+  "dataSourceBindings": [
+    {
+      "target": "priority",
+      "endpointId": "$(ServiceNowConnection)",
+      "dataSourceName": "PriorityLabel"
+    },
+    {
+      "target": "risk",
+      "endpointId": "$(ServiceNowConnection)",
+      "dataSourceName": "RiskLabel"
+    },
+    {
+      "target": "impact",
+      "endpointId": "$(ServiceNowConnection)",
+      "dataSourceName": "ImpactLabel"
+    },
+    {
+      "target": "category",
+      "endpointId": "$(ServiceNowConnection)",
+      "dataSourceName": "CategoryLabel"
+    },
+    {
+      "target": "DesiredExitStatus",
+      "endpointId": "$(ServiceNowConnection)",
+      "dataSourceName": "StateLabel"
+    },
+    {
+      "target": "configurationitem",
+      "endpointId": "$(ServiceNowConnection)",
+      "dataSourceName": "Configuration Item"
+    },
+    {
+      "target": "assignmentgroup",
+      "endpointId": "$(ServiceNowConnection)",
+      "dataSourceName": "Assignment Group"
+    }
+  ],
+  "execution": {
+    "HttpRequestChain": {
+      "Execute": [
+        {
+          "RequestInputs": {
+            "EndpointId": "$(ServiceNowConnection)",
+            "EndpointUrl": "$(endpoint.url)/api/now/import/x_mioms_azpipeline_change_request_import",
+            "Method": "POST",
+            "Body": "{  \"u_correlation_id\": \"{{#newGuid}}{{/newGuid}}\",\"u_x_mioms_azpi_eline_metadata\": \"Release: $(RELEASE.RELEASEWEBURL) \\r\\n EnvironmentName: $(RELEASE.ENVIRONMENTNAME)\", \"u_short_description\": \"$(shortdescription)\", \"u_description\": \"$(description)\", \"u_category\": \"$(category)\", \"u_priority\": \"$(priority)\", \"u_risk\": \"$(risk)\", \"u_impact\": \"$(impact)\", \"u_cmdb_ci\": \"$(configurationitem)\", \"u_assignment_group\": \"$(assignmentgroup)\", \"u_requested_by_date\": \"{{toDateTimeFormat '$(RELEASE.DEPLOYMENT.STARTTIME)' 'yyyy-MM-dd HH:mm:ss'}}\", \"u_start_date\": \"{{#if schedulestarttime}}{{toDateTimeFormat '$(schedulestarttime)' 'yyyy-MM-dd HH:mm:ss'}}{{/if}}\",  \"u_end_date\": \"{{#if scheduleendtime}}{{toDateTimeFormat '$(scheduleendtime)' 'yyyy-MM-dd HH:mm:ss'}}{{/if}}\" {{#if otherParameters}}{{toCommaSeparatedKeyValueList otherParameters true}}{{/if}} }",
+            "Headers": "{\"Content-Type\":\"application/json\", \"Accept\":\"application/json\"}",
+            "WaitForCompletion": "false",
+            "Expression": "eq(jsonpath('$.result[0].status')[0], 'inserted')"
+          },
+          "ExecutionOptions": {
+            "OutputVariables": "{\"CHANGE_SYSTEM_ID\" :  \"jsonpath('$.result[0].sys_id')[0]\"}",
+            "SkipSectionExpression": "eq(isNullOrEmpty(variables['CHANGE_SYSTEM_ID']), false)"
+          }
+        },
+        {
+          "RequestInputs": {
+            "EndpointId": "$(ServiceNowConnection)",
+            "EndpointUrl": "$(endpoint.url)/api/now/table/change_request/$(CHANGE_SYSTEM_ID)?sysparm_fields=state,number&&sysparm_display_value=true",
+            "Method": "GET",
+            "Headers": "{\"Content-Type\":\"application/json\", \"Accept\":\"application/json\"}",
+            "WaitForCompletion": "false",
+            "Expression": "eq(jsonpath('$.result.state')[0], '$(DesiredExitStatus)')"
+          },
+          "ExecutionOptions": {
+            "OutputVariables": "{\"CHANGE_REQUEST_NUMBER\" :  \"jsonpath('$.result.number')[0]\"}",
+            "SkipSectionExpression": "eq(isNullOrEmpty(variables['CHANGE_SYSTEM_ID']), true)"
+          }
+        }
+      ]
+    }
+  },
+  "OutputVariables": [
+    {
+      "name": "CHANGE_REQUEST_NUMBER",
+      "description": "Number of the change request created in ServiceNow"
+    },
+    {
+      "name": "CHANGE_SYSTEM_ID",
+      "description": "System Id of the change request created in ServiceNow"
+    }
+  ]
+}
