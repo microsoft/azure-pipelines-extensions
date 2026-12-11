@@ -1,6 +1,6 @@
 {
   "name": "artifact-engine",
-  "version": "1.284.1",
+  "version": "1.284.2",
   "description": "Artifact Engine to download artifacts from jenkins, teamcity, vsts",
   "repository": {
     "type": "git",
@@ -22,6 +22,7 @@
     "tunnel": "0.0.4"
   },
   "overrides": {
+    "cross-spawn": "^7.1.0",
     "serialize-javascript": "^7.0.5"
   },
   "devDependencies": {

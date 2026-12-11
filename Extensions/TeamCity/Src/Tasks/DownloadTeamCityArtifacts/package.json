@@ -1,5 +1,6 @@
 {
   "name": "DownloadTeamCityArtifacts",
+  "version": "15.284.1",
   "main": "download.js",
   "dependencies": {
     "artifact-engine": "^1.280.0",
