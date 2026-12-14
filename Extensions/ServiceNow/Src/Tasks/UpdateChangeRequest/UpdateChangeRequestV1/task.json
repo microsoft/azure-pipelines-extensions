@@ -15,7 +15,7 @@
   "version": {
     "Major": 1,
     "Minor": 284,
-    "Patch": 5
+    "Patch": 6
   },
   "instanceNameFormat": "Update ServiceNow Change Request",
   "groups": [{
