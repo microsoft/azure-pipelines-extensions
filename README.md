@@ -70,7 +70,7 @@ While updating an extension or its tasks it is important to ensure that:
       - Root config files: `package.json`, `package-lock.json`, `gulpfile.js`, `tsconfig.json`, `common.json`, `externals.json`, `package.js`, `package-utils.js`, `base.tsconfig.json`, `.oxlintrc.json`
       - Directories: `definitions/`, `TaskModules/`, `scripts/`, `.pipelines/`, `ci/`
       - Note: Documentation files (`.md`, `.txt`) and images (`.png`, `.jpg`, `.gif`) in these paths are excluded from this rule.
-    - Versions have three parts (major, minor, patch). Before syncing, set the minor to the current Azure DevOps sprint. After `npm ci`, run `node -p "require('azure-pipelines-task-lib/task').getSprint().sprint"` from the repository root to get the sprint number. Start the patch at 0 for an initial version, then use the sync command above to check published versions and bump the patch if needed.
+    - Versions have three parts (major, minor, patch). Before syncing, set the minor to the current Azure DevOps sprint. After `npm ci`, run `node -p "require('azure-pipelines-task-lib/task').getSprint().sprint"` from the repository root to get the sprint number. Start the patch at 0 for an initial version and reset it to 0 when moving to a new sprint. Do not reset the patch if the minor stays the same. Use the sync command above to check published versions and bump the patch if needed.
 
 2. The changed extension is published to [Marketplace](https://marketplace.visualstudio.com/azuredevops/).
    It is not enough to only merge change to `master` branch, without properly testing the current version and publishing it to all customers.
