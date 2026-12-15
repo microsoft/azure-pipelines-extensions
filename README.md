@@ -21,6 +21,7 @@ In order to build and package extensions you will need to install some dependenc
 
 - `npm install` will install all the node modules required to run gulp to package, build etc.
 - `gulp build`  will copy each task to "_build" folder, and install it's dependencies locally (wrt to the task) and copies the common modules required to run the task.
+  - `gulp build` regenerates each task's `task.loc.json` and English `Strings/resources.resjson/en-US/resources.resjson` from `task.json`; review and check in those generated source changes. The PR validation pipeline fails if `npm ci` and `gulp build` leave uncommitted changes.
   - `gulp build` also runs `gulp tscBuildTasks` to execute task-specific TypeScript validation (`tsc -p`) for selected task folders.
   - The list of task folders included in this validation is configured in `externals.json` under `tsc-build-check`.
   - Run `gulp tscBuildTasks` directly if you want to validate only the task-specific TypeScript checks without running the full build.
@@ -63,14 +64,13 @@ While updating an extension or its tasks it is important to ensure that:
 
 1. The appropriate version number is updated
 
-    - For any changed task, we need to update the version number for both, the changed task (in `task.json` file) and extension itself (in `vss-extension.json` file).
-    - If only logic around the extension is changed, update the version number for extension only (in `vss-extension.json` file).
+    - When an extension's `vss-extension.json` version changes, align the Minor and Patch in every task's `task.json`, preserve each task's Major, and run `gulp build` to regenerate the localized manifests.
     - **If a shared/common file is changed, update the version number for ALL publishable extensions.** Shared infrastructure files can introduce regressions across all extensions, so a version bump ensures each extension is re-validated and re-published. Shared files include:
       - `Extensions/Common/`, `Extensions/ArtifactEngine/`, `Extensions/ArtifactEngineV2/`
       - Root config files: `package.json`, `package-lock.json`, `gulpfile.js`, `tsconfig.json`, `common.json`, `externals.json`, `package.js`, `package-utils.js`, `base.tsconfig.json`, `.oxlintrc.json`
       - Directories: `definitions/`, `TaskModules/`, `scripts/`, `.pipelines/`, `ci/`
       - Note: Documentation files (`.md`, `.txt`) and images (`.png`, `.jpg`, `.gif`) in these paths are excluded from this rule.
-    - The version number consist of three parts (major, minor, patch). Be aware that minor number should reflect [the current sprint](https://whatsprintis.it/) of Azure DevOps team in which change is being made. Patch number starts from 0 for the initial version, and increments for every change.
+    - Versions have three parts (major, minor, patch). Before syncing, set the minor to the current Azure DevOps sprint. After `npm ci`, run `node -p "require('azure-pipelines-task-lib/task').getSprint().sprint"` from the repository root to get the sprint number. Start the patch at 0 for an initial version and reset it to 0 when moving to a new sprint. Do not reset the patch if the minor stays the same. Use the sync command above to check published versions and bump the patch if needed.
 
 2. The changed extension is published to [Marketplace](https://marketplace.visualstudio.com/azuredevops/).
    It is not enough to only merge change to `master` branch, without properly testing the current version and publishing it to all customers.

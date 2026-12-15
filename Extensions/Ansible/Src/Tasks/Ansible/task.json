@@ -16,8 +16,8 @@
     "author": "Microsoft Corporation",
     "version": {
         "Major": 0,
-        "Minor": 284,
-        "Patch": 6
+        "Minor": 285,
+        "Patch": 20
     },
     "demands": [],
     "minimumAgentVersion": "2.206.1",
