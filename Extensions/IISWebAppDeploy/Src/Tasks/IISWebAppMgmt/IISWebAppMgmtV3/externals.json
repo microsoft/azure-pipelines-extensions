@@ -7,7 +7,7 @@
     "nugetv2": {
         "VstsTaskSdk": {
             "version": "0.7.1",
-            "repository": "https://artifacts-public.pkgs.visualstudio.com/AzurePipelines/_packaging/tasks/nuget/v2",
+            "repository": "https://artifacts-public.pkgs.visualstudio.com/AzurePipelines/_packaging/extensions/nuget/v2",
             "cp": [
                 {
                     "source": [
@@ -22,7 +22,7 @@
         },
         "RemoteDeployer": {
             "version": "0.1.0",
-            "repository": "https://artifacts-public.pkgs.visualstudio.com/AzurePipelines/_packaging/tasks/nuget/v2",
+            "repository": "https://artifacts-public.pkgs.visualstudio.com/AzurePipelines/_packaging/extensions/nuget/v2",
             "cp": [
                 {
                     "source": [
