@@ -16,7 +16,7 @@
   "version": {
     "Major": 3,
     "Minor": 285,
-    "Patch": 19
+    "Patch": 20
   },
   "demands": [],
   "releaseNotes": "ms-resource:loc.releaseNotes",
