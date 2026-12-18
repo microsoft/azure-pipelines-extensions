@@ -1,6 +1,6 @@
 {
   "name": "DownloadArtifactsBitbucket",
-  "version": "15.284.1",
+  "version": "15.285.9",
   "main": "download.js",
   "dependencies": {
     "azure-pipelines-task-lib": "5.283.2"

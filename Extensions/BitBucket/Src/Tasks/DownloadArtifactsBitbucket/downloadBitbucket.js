@@ -101,12 +101,18 @@ https.request(options, function (rs) {
         tl.debug('result:' + JSON.stringify(result));
         const sch = new scw.SourceControlWrapper(result.scm);
 
-        sch.on('stdout', function (/** @type {{ toString: () => any; }} */ data) {
-            console.log(data.toString());
-        });
-        sch.on('stderr', function (/** @type {{ toString: () => any; }} */ data) {
-            console.log(data.toString());
-        });
+        /** @type {import('azure-pipelines-task-lib/task').ExternalOutputOptions} */
+        const outputOptions = {
+            source: 'childProcess',
+            vsoCommandMode: tl.getPipelineFeature('EnableVsoCommandBlockingExtensions')
+                ? 'blockAndTelemetry'
+                : 'telemetryOnly'
+        };
+        // Preserve the per-chunk newline so command markers cannot span separate writes.
+        /** @param {Buffer | string} data */
+        const logSourceControlOutput = data => tl.writeExternalOutput(data.toString() + '\n', outputOptions);
+        sch.on('stdout', logSourceControlOutput);
+        sch.on('stderr', logSourceControlOutput);
 
         let remoteUrl = "";
 
