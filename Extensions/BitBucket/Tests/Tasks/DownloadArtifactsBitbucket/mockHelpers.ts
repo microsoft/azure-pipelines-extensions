@@ -25,6 +25,8 @@ export interface ScenarioOptions {
     checkoutFailsAt?: number;
     cleanupFixture?: boolean;
     cleanupThrows?: boolean;
+    /** Output chunks the source control wrapper emits during clone. */
+    outputChunks?: Array<{ event: 'stdout' | 'stderr'; text: string }>;
 }
 
 export function setRequiredInputs(tr: tmrm.TaskMockRunner, overrides?: { [key: string]: string | undefined }): void {
@@ -269,6 +271,9 @@ function registerSourceControlWrapperMock(tr: tmrm.TaskMockRunner, options: Scen
         public clone(repository: string, _progress: boolean, folder: string): Promise<number> {
             console.log('[mock-scw] clone ' + sanitizeRepoUrl(repository) + ' ' + folder);
             console.log('[mock-scw] auth user=' + this.username + ' passSet=' + (!!this.password));
+            for (const chunk of options.outputChunks || []) {
+                this.emit(chunk.event, Buffer.from(chunk.text));
+            }
             if (options.cloneFails) {
                 return Promise.reject(new Error('Simulated clone failure'));
             }

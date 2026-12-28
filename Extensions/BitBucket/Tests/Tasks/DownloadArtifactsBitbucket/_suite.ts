@@ -114,6 +114,59 @@ describe('DownloadArtifactsBitbucket Suite', function () {
                 assert(runner.stdOutContained('##vso[task.setsecret]bb-token'), 'should register token as secret');
             });
 
+            for (const featureValue of [undefined, 'false', 'true']) {
+                it(`filters source control output when the command blocking feature is ${featureValue ?? 'unset'}`, async function () {
+                    const feature = 'DISTRIBUTEDTASK_TASKS_ENABLEVSOCOMMANDBLOCKINGEXTENSIONS';
+                    const previousValue = process.env[feature];
+                    if (featureValue === undefined) {
+                        Reflect.deleteProperty(process.env, feature);
+                    } else {
+                        process.env[feature] = featureValue;
+                    }
+
+                    try {
+                        const runner = newRunner('successGitOutput');
+                        await runAndDump(runner, nodeVersion);
+                        if (!runner.succeeded) fail(runner, 'expected task to succeed');
+
+                        const blocked = featureValue === 'true';
+                        const command = '##vso[task.setvariable variable=OUTPUT_TEST]external-data-sentinel';
+                        const expected = blocked ? command.replace('##vso[', '##_vso[') : command;
+                        assert(runner.stdout.includes('HEAD is now at 1234567 ' + expected), 'should handle a command after a git prefix');
+                        assert(runner.stdout.includes('ordinary stdout\r' + expected), 'should handle a command after a carriage return');
+                        assert(runner.stdout.includes('\n' + expected), 'should handle a command at the start of a line');
+                        assert(runner.stdout.includes('ordinary stderr ' + expected), 'should handle stderr output');
+                        assert(runner.stdout.includes('uppercase ' + command.replace('vso', 'VSO')), 'should leave uppercase markers unchanged');
+                        assert(runner.stdout.includes('format ##[warning]message'), 'should leave formatting markers unchanged');
+                        if (blocked) {
+                            assert(!runner.stdout.includes(command), 'should not emit an active command');
+                        }
+                        for (let i = 1; i < '##vso['.length; i++) {
+                            assert(runner.stdout.includes(command.slice(0, i) + '\n' + command.slice(i) + '\n'), 'should keep split chunks on separate lines');
+                        }
+
+                        const telemetryLines = runner.stdout.split('\n').filter(line =>
+                            line.startsWith('##vso[telemetry.publish area=TaskLib;feature=ExternalOutputVsoCommand;]')
+                        );
+                        assert.strictEqual(telemetryLines.length, 4, 'should report each complete command from both streams');
+                        for (const line of telemetryLines) {
+                            const event = JSON.parse(line.slice(line.indexOf(']') + 1));
+                            assert.strictEqual(event.source, 'childProcess');
+                            assert.strictEqual(event.commandName, 'task.setvariable');
+                            assert.strictEqual(event.blocked, blocked);
+                            assert(!line.includes('OUTPUT_TEST'), 'telemetry must omit command properties');
+                            assert(!line.includes('external-data-sentinel'), 'telemetry must omit command data');
+                        }
+                    } finally {
+                        if (previousValue === undefined) {
+                            Reflect.deleteProperty(process.env, feature);
+                        } else {
+                            process.env[feature] = previousValue;
+                        }
+                    }
+                });
+            }
+
             it('succeeds with OAuth auth and uses Bearer token for API and x-token-auth for clone', async function () {
                 const runner = newRunner('successOAuthAuth');
                 await runAndDump(runner, nodeVersion);
